@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тумблеры в разных стилях</title>
+<meta name="claude:search" content="Коллекция интерактивных тумблеров (toggle switches) в разных стилях: Liquid Glass, Material You, iOS, неоморфизм, необрутализм, неон, день и ночь, ретро-клавиша. Нажимайте на переключатели и смотрите анимации.">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f4;--ink:#171922;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101117;--ink:#eef0f6}}
+:root[data-theme="dark"]{--bg:#101117;--ink:#eef0f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Onest,system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:28px 16px}
+h1{font-size:28px;margin:0 0 20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+section{height:200px;border-radius:24px;padding:18px;display:flex;flex-direction:column;overflow:hidden}
+h2{font-size:15px;margin:0}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.s{position:relative;display:inline-block;-webkit-tap-highlight-color:transparent}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
+.t,.t i{display:block;transition:.35s cubic-bezier(.3,1.4,.5,1)}
+.t{position:relative;border-radius:99px}
+.t i{position:absolute;border-radius:99px;font-style:normal}
+input:focus-visible+.t{outline:3px solid #3b82f6;outline-offset:4px}
+
+.glass{color:#fff;background:radial-gradient(circle at 25% 75%,#ffd23f 0 17%,transparent 18%),radial-gradient(circle at 70% 40%,#ff4f8b 0 22%,transparent 23%),linear-gradient(135deg,#2541ff,#8a2be2 55%,#00c2c7)}
+.glass .t{width:120px;height:54px;background:#ffffff38;box-shadow:inset 0 1px 2px #fff9,inset 0 -1px 2px #fff5,0 8px 24px #0003;backdrop-filter:blur(8px) saturate(1.8);-webkit-backdrop-filter:blur(8px) saturate(1.8)}
+.glass i{width:66px;height:46px;top:4px;left:4px;background:#fff;box-shadow:0 4px 12px #0004}
+.glass input:checked+.t{background:#34e07acc}
+.glass input:checked+.t i{left:50px}
+.glass input:active+.t i{transform:scale(1.35,1.3);background:#ffffff14;backdrop-filter:blur(1px) brightness(1.2) saturate(2);-webkit-backdrop-filter:blur(1px) brightness(1.2) saturate(2);box-shadow:inset 2px 2px 5px #fff,inset -2px -2px 6px #fff9,0 8px 20px #0003}
+
+.m3{--p:#6750a4;--on:#eaddff;background:#fef7ff;color:#1d1b20}
+.m3 .t{width:104px;height:64px;background:#e6e0e9;border:4px solid #79747e}
+.m3 i{width:32px;height:32px;top:12px;left:12px;background:#79747e;display:grid;place-items:center;font-size:24px;color:transparent}
+.m3 input:checked+.t{background:var(--p);border-color:var(--p)}
+.m3 input:checked+.t i{width:48px;height:48px;top:4px;left:44px;background:#fff;color:var(--p)}
+.m3 input:active+.t i{box-shadow:0 0 0 10px #6750a433;transform:scale(1.12)}
+.dots{display:flex;gap:12px}
+.dots button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;outline:1px solid #79747e;cursor:pointer}
+.dots button[aria-pressed=true]{outline:3px solid #1d1b20}
+
+.ios{background:#fff;color:#000}
+.ios .t{width:102px;height:62px;background:#e9e9ea}
+.ios i{width:54px;height:54px;top:4px;left:4px;background:#fff;box-shadow:0 3px 8px #0003}
+.ios input:checked+.t{background:#34c759}
+.ios input:checked+.t i{left:44px}
+.ios input:active+.t i{width:64px}
+.ios input:checked:active+.t i{left:34px}
+
+.neu{background:#e0e5ec;color:#39455a}
+.neu .t{width:120px;height:58px;box-shadow:inset 5px 5px 10px #a3b1c6,inset -5px -5px 10px #fff}
+.neu i{width:46px;height:46px;top:6px;left:6px;background:#e0e5ec;box-shadow:4px 4px 8px #a3b1c6,-3px -3px 7px #fff}
+.neu i::after{content:"";position:absolute;inset:18px;border-radius:50%;background:#a3b1c6;transition:.3s}
+.neu input:checked+.t i{left:68px}
+.neu input:checked+.t i::after{background:#22c55e;box-shadow:0 0 10px #22c55e}
+
+.brut{background:#ffde59;color:#000}
+.brut .t{width:120px;height:58px;border-radius:0;background:#fff;border:4px solid #000;box-shadow:7px 7px 0 #000}
+.brut i{width:50px;height:42px;top:4px;left:4px;border-radius:0;background:#000}
+.brut input:checked+.t{background:#ff5c8a}
+.brut input:checked+.t i{left:58px}
+.brut input:active+.t{transform:translate(5px,5px);box-shadow:2px 2px 0 #000}
+
+.neon{background:#0a0620;color:#fff}
+.neon .t{width:120px;height:54px;border:3px solid #4a4470}
+.neon i{width:36px;height:36px;top:6px;left:6px;background:#4a4470}
+.neon input:checked+.t{border-color:#2ff3ff;box-shadow:0 0 16px #2ff3ff,inset 0 0 16px #2ff3ff88}
+.neon input:checked+.t i{left:72px;background:#fff;box-shadow:0 0 10px #fff,0 0 28px #2ff3ff}
+
+.sky{background:#dcefff;color:#12324f}
+.sky .t{width:128px;height:60px;background:#59b8f5;box-shadow:inset 0 3px 8px #0005;overflow:hidden}
+.sky .t::before{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:#fff;right:12px;bottom:-16px;box-shadow:-24px 6px 0 #fff,18px -12px 0 #fff;transition:.5s}
+.sky i{width:48px;height:48px;top:6px;left:6px;background:#ffd43b;box-shadow:0 0 0 8px #fff3,0 0 0 18px #fff2}
+.sky input:checked+.t{background:radial-gradient(#fff 1.5px,transparent 2px) 0 0/27px 23px,#161b45}
+.sky input:checked+.t::before{transform:translateY(60px)}
+.sky input:checked+.t i{left:74px;background:transparent;box-shadow:inset -14px -5px 0 #f4f1d0;transform:rotate(-20deg)}
+
+.retro{background:#c9c2b0;color:#2d2922}
+.retro .t{width:76px;height:112px;border-radius:14px;background:#1d1b19;padding:8px;perspective:200px;box-shadow:0 6px 12px #0006,inset 0 2px 2px #fff4}
+.retro i{position:static;width:60px;height:96px;border-radius:7px;background:linear-gradient(#e8564a,#a8271f);transform:rotateX(-22deg);color:#fff;font-weight:700;text-align:center;font-size:20px;line-height:46px}
+.retro i::before{content:"I";display:block}
+.retro i::after{content:"O";display:block}
+.retro input:checked+.t i{transform:rotateX(22deg);background:linear-gradient(#c4332a,#ff6b5c);box-shadow:0 0 18px #ff4a3d}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Тумблеры в разных стилях</h1>
+<div class="grid"></div>
+</main>
+<script>
+const list=[['glass','Liquid Glass',1],['m3','Material You',1],['ios','iOS',1],['neu','Неоморфизм',0],['brut','Необрутализм',0],['neon','Неон',1],['sky','День и ночь',0],['retro','Ретро-клавиша',0]];
+document.querySelector('.grid').innerHTML=list.map(([c,n,on])=>`<section class="${c}"><h2>${n}</h2><div class="stage"><label class="s"><input type="checkbox" role="switch" aria-label="${n}" ${on?'checked':''}><span class="t"><i>${c==='m3'?'✓':''}</i></span></label></div></section>`).join('');
+const m3=document.querySelector('.m3'),dots=document.createElement('div');
+dots.className='dots';
+[['#6750a4','Фиолетовый'],['#386a20','Зелёный'],['#9c4230','Терракотовый'],['#00639b','Синий']].forEach(([col,name],k)=>{
+  const b=document.createElement('button');
+  b.style.background=col;b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',!k);
+  b.onclick=()=>{m3.style.setProperty('--p',col);[...dots.children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  dots.append(b);
+});
+m3.querySelector('.stage').append(dots);
+</script>
+</body>
+</html>
